@@ -1,0 +1,25 @@
+# Base de datos MySQL 8.0 para desarrollo local.
+# Emula lo que será RDS en AWS; la app se conecta vía DATABASE_URL.
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: oms-mvp-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: oms_db
+      MYSQL_USER: oms_user
+      MYSQL_PASSWORD: oms_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-proot_password"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  mysql_data:
