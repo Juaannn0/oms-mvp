@@ -1,0 +1,25 @@
+# Copiar a terraform.tfvars y ajustar (no commitear secretos)
+# cp terraform.tfvars.example terraform.tfvars
+
+environment  = "prod"
+project_name = "oms-mvp"
+aws_region   = "us-east-1"
+
+vpc_cidr             = "10.1.0.0/16"
+public_subnet_cidrs  = ["10.1.1.0/24", "10.1.2.0/24"]
+private_subnet_cidrs = ["10.1.10.0/24", "10.1.11.0/24"]
+availability_zones   = ["us-east-1a", "us-east-1b"]
+
+ssh_key_name           = "oms-mvp-prod-key"
+bastion_instance_type  = "t3.micro"
+backend_instance_type  = "t3.small"
+frontend_instance_type = "t3.small"
+
+bastion_ssh_cidrs = ["203.0.113.10/32"]  # Reemplazar por IP/VPN real
+
+db_instance_class = "db.t3.small"
+db_name           = "oms_prod"
+db_username       = "omsadmin"
+# db_password = "..."  # export TF_VAR_db_password="..."
+
+tags = { Environment = "prod" }

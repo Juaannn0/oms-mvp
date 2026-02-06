@@ -1,0 +1,25 @@
+# Copiar a terraform.tfvars y ajustar valores (no commitear terraform.tfvars con secretos)
+# cp terraform.tfvars.example terraform.tfvars
+
+environment  = "qa"
+project_name = "oms-mvp"
+aws_region   = "us-east-1"
+
+vpc_cidr             = "10.0.0.0/16"
+public_subnet_cidrs  = ["10.0.1.0/24", "10.0.2.0/24"]
+private_subnet_cidrs = ["10.0.10.0/24", "10.0.11.0/24"]
+availability_zones   = ["us-east-1a", "us-east-1b"]
+
+ssh_key_name           = "oms-mvp-qa-key"
+bastion_instance_type  = "t3.micro"
+backend_instance_type  = "t3.micro"
+frontend_instance_type = "t3.micro"
+
+bastion_ssh_cidrs = ["0.0.0.0/0"]
+
+db_instance_class = "db.t3.micro"
+db_name           = "oms_qa"
+db_username       = "omsadmin"
+# db_password = "..."  # Mejor: export TF_VAR_db_password="..."
+
+tags = { Environment = "qa" }

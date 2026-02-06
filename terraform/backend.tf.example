@@ -1,0 +1,17 @@
+# =============================================================================
+# Backend remoto (opcional) - Copiar a backend.tf y configurar
+# =============================================================================
+# Permite estado por entorno (key distinto) y bloqueo con DynamoDB.
+# Crear bucket y tabla antes: ver README.
+# =============================================================================
+#
+# terraform {
+#   backend "s3" {
+#     bucket         = "oms-mvp-terraform-state"
+#     key            = "qa/terraform.tfstate"   # prod: "prod/terraform.tfstate"
+#     region         = "us-east-1"
+#     dynamodb_table = "oms-mvp-terraform-locks"
+#     encrypt        = true
+#   }
+# }
+#
